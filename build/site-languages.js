@@ -187,6 +187,11 @@ export function siteLanguagePages(pages) {
       if (getAttr(node, 'property') === 'og:locale') setAttr(node, 'content', language.og);
       if (!language.copy) return;
 
+      if (node.tagName === 'img' && getAttr(node, 'src')?.endsWith('/brand/full-zh-white.svg')) {
+        setAttr(node, 'src', getAttr(node, 'src').replace('full-zh-white.svg', 'bilingual-white.svg'));
+        setAttr(node, 'width', '417');
+        setAttr(node, 'alt', 'Wan Shun Cheng');
+      }
       if (node.nodeName === '#text') node.value = translate(node.value);
       if (node.tagName === 'script' && getAttr(node, 'type') === 'application/ld+json') {
         const script = node.childNodes[0];

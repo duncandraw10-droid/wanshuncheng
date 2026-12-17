@@ -110,15 +110,14 @@
 
 Hero 桌機主按鈕寬度由 `--hero-cta-width: 174px` 管理；桌機案例高度由 `--portfolio-card-height: 540px` 管理；手機圖片維持 1:1，文字區依實際內容自然增高。不要重新追加舊的 204px 最小寬度覆寫。
 
-## Logo 正式資產
+## Logo 正式資產（CIS 3.1）
 
-- Topbar、開場動畫、隱私政策頁及企業結構化資料統一使用 `logo-topbar.png`。
-- 首頁、隱私政策頁及 404 頁共用 `favicon.png`，採用使用者提供的 `logo-03.png` 原圖（96×96px PNG），網址保持固定。
-- 藍色 Logo 使用透明遮罩呈現 `--brand-blue`，短版圖形採同一裁切比例；Footer 保留白色完整名稱的 `logo-footer.png`。
-- 小於 768px 時，隱私政策頁首沿用首頁 Logo 寬度 `clamp(140px, 41vw, 160px)`，詢價按鈕左右內距各 16px。768px 起 Logo 寬度為 200px，按鈕左右內距各 24px。
-- 開場 Logo 寬度為 `clamp(176px, 18vw, 259px)`，維持上一版可見圖形的大小；圖形比例為 416／77。
-- 開場副標題以 Bootstrap `mt-1` 與 Logo 間隔 4px。
-- 舊 `logo.webp` 已無正式頁面引用並移除。
+- 三語頁首、隱私政策頁與開場共用 `public/images/brand/logo-topbar-v3-blue.webp`。橫式「萬順承實業」原色為 #2563EB，保留透明度與比例，不套用遮罩或濾鏡。
+- 原稿為 520 × 181，置中顯示 424 × 94 的範圍，僅排除透明留白。標誌與周圍內容至少相隔圖形高度的 1/4。
+- 一般頁首桌機寬 200px，992px 以下用 `clamp(140px, 41vw, 160px)`。隱私政策頁首自 768px 起寬 200px，窄螢幕依按鈕空間縮小。
+- 開場寬度為 `clamp(200px, 18vw, 240px)`，副標間距 16px。
+- 深色頁尾使用 CIS 反白 SVG。繁中用 01 全名 `full-zh-white.svg`，桌機寬 320px、手機寬 280px。英日文用 03 中英品牌式 `bilingual-white.svg`，桌機寬 200px、手機寬 176px。
+- 網站圖示 `/favicon.png`（96 × 96，含 404 頁）與企業結構化資料 `/images/brand/symbol-navy.png`（512 × 512）均取自 00 深海軍藍純圖形，等比置中於透明正方形。
 
 ## 服務與案例子頁
 

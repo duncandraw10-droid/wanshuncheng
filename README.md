@@ -37,7 +37,7 @@ npm run build
 | `public/images/` | 正式頁面實際使用的圖片 |
 | `public/vendor/bootstrap/` | 本機 Bootstrap CSS／JS |
 | `public/fonts/` | 本機圖示字型 |
-| `public/favicon.png` | 首頁、隱私政策頁與 404 頁共用的網站圖示 |
+| `public/favicon.png` | 三語網站與 404 頁共用的 CIS 3.1 深海軍藍圖示 |
 | `tests/` | 資產引用、聯絡操作／追蹤與案例輪播的回歸測試 |
 
 ## 多語頁面

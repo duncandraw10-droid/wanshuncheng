@@ -62,6 +62,18 @@ test('published pages have reciprocal language links, localized metadata and usa
       titles.add(title);
       if (code === 'en') assert.doesNotMatch(title + description, /\p{Script=Han}/u, url.href);
 
+      const logos = nodes.filter(node => node.tagName === 'img' && attr(node, 'src')?.includes('/images/brand/'));
+      const expected = ['logo-topbar-v3-blue.webp'];
+      if (!page) expected.push('logo-topbar-v3-blue.webp');
+      if (page !== 'privacy.html') {
+        expected.push(code === 'zh-TW' ? 'full-zh-white.svg' : 'bilingual-white.svg');
+        assert.ok(String(built.source).includes(origin + '/images/brand/symbol-navy.png'), url.href);
+      }
+      assert.deepEqual(logos.map(node => new URL(attr(node, 'src'), url).pathname),
+        expected.map(name => '/images/brand/' + name), url.href);
+      const icon = links.find(node => attr(node, 'rel') === 'icon');
+      assert.equal(new URL(attr(icon, 'href'), url).pathname, '/favicon.png');
+
       const menus = nodes.filter(isLanguageMenu);
       assert.equal(menus.length, page === 'privacy.html' ? 1 : 2);
       for (const menu of menus) {

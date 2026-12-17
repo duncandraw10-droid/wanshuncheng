@@ -167,17 +167,16 @@ section[id] { scroll-margin-top: calc(var(--site-header-height) + 16px); }
 }
 
 /* Brand opening and diagonal industrial hero, implemented for this site. */
-.brand-blue { filter: brightness(0) saturate(100%) invert(33%) sepia(93%) saturate(2434%) hue-rotate(217deg) brightness(96%) contrast(96%); }
 .site-header { min-height: var(--site-header-height); background: var(--surface-white); box-shadow: 0 3px 18px rgba(23,43,70,.06); }
 .site-header > .container { min-height: calc(var(--site-header-height) - 17px); }
-/* Preserve the original image; frame its visible artwork without transparent margins. */
-.site-header .navbar-brand, .privacy-brand-logo {
-  position: relative; overflow: hidden; width: clamp(140px, 41vw, 160px); aspect-ratio: 416 / 77;
-  flex-shrink: 0;
+/* Center the 520 × 181 artwork. The 424 × 94 frame includes all visible pixels. */
+.brand-logo {
+  position: relative; overflow: hidden; aspect-ratio: 424 / 94;
+  width: clamp(140px, 41vw, 160px); flex-shrink: 0;
 }
 .site-logo {
-  position: absolute; width: 125%; max-width: none; height: auto;
-  left: -12.5%; top: -67.532468%;
+  position: absolute; width: calc(100% * 520 / 424); max-width: none; height: auto;
+  left: 50%; top: 50%; transform: translate(-50%, -50%);
 }
 .site-header .nav-link { color: var(--text-primary); font-size: .9375rem; font-weight: 600 !important; }
 .site-header .nav-link:hover, .site-header .nav-link.active { color: var(--brand-blue); }
@@ -210,9 +209,8 @@ body.intro-running { overflow: hidden; }
 .opening-leave .opening-panel-left { transform: translateX(-100%); }
 .opening-leave .opening-panel-right { transform: translateX(100%); }
 .opening-brand { opacity: 0; }
-/* Match the previous opening logo's visible size after cropping transparent margins. */
-.loading-logo { width: clamp(176px, 18vw, 259px); aspect-ratio: 416 / 77; overflow: hidden; }
-.opening-caption { color: var(--text-secondary); font-size: .875rem; letter-spacing: .2em; }
+.loading-logo { width: clamp(200px, 18vw, 240px); }
+.opening-caption { margin-top: var(--space-16); color: var(--text-secondary); font-size: .875rem; letter-spacing: .2em; }
 .loading-progress { height: 2px; width: 96px; background: var(--border-default); }
 .opening-show .opening-brand { animation: opening-logo-in .24s ease both; }
 .opening-show .progress-animate { animation: opening-progress .7s ease both; }
@@ -436,23 +434,6 @@ html[lang="ja"] body { --bs-body-font-family: "Noto Sans JP", system-ui, sans-se
 
 .modal-header .btn { min-width: var(--control-min-size); min-height: var(--control-min-size); }
 
-/* Render the supplied white logo through its alpha shape using an exact token.
-   All blue wordmarks share the supplied Topbar artwork and crop.
-   Both WebKit and standard masks preserve the exact brand token and accessible image. */
-.brand-logo { position: relative; }
-.loading-logo > img { display: block; }
-@supports (mask-image: url('/images/logo-topbar.png')) or (-webkit-mask-image: url('/images/logo-topbar.png')) {
-  .brand-logo > img { opacity: 0; filter: none; }
-  .brand-logo::before {
-    content: ''; position: absolute; pointer-events: none;
-    inset: auto; width: 125%; aspect-ratio: 520 / 181;
-    left: -12.5%; top: -67.532468%;
-    background-color: var(--brand-blue);
-    -webkit-mask: url('/images/logo-topbar.png') center / 100% 100% no-repeat;
-    mask: url('/images/logo-topbar.png') center / 100% 100% no-repeat;
-    mask-mode: alpha;
-  }
-}
 .privacy-brand-logo { display: block; min-width: 0; max-width: 100%; flex-shrink: 1; }
 .privacy-header .button-compact { padding-inline: var(--space-16); white-space: nowrap; }
 @media (max-width: 374.98px) {

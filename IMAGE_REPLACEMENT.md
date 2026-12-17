@@ -2,7 +2,7 @@
 
 `public/images/` 只保留正式頁面使用的資產，包含既有產品／設備圖片、核准的作業情境圖與製程概念圖。作業情境圖不作為設備尺寸、檢驗結果或實際案例成果的證明。
 
-- 一般照片使用 WebP；Topbar、開場、隱私政策與企業資料使用 `logo-topbar.png`；Footer 使用 `logo-footer.png`，透明 Logo 為 PNG，請保留其透明度與色彩處理。
+- 一般照片使用 WebP。正式標誌放在 `public/images/brand/`。頁首與開場使用原色 WebP，頁尾使用反白 SVG，英日文版由 `build/site-languages.js` 選擇中英版。企業標誌與分頁圖示使用深海軍藍純圖形 PNG，尺寸與留白見 `DESIGN.md`。
 - 首屏 Hero 圖保留優先載入設定；下方案例、工廠與設備圖片保留 `loading="lazy"`、`decoding="async"` 及尺寸資訊。
 - 更換 `<picture>` 時，同步更新 `<source srcset>`、`<img src>` 及圖片放大按鈕的 `data-photo`／`data-photo-webp`，並核對 `alt` 與品項名稱。
 - 設備圖片需同步核對對應分頁與預載入的 `data-img-webp`。機台仍以 contain 置中呈現。
